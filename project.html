@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЧелябинскПереезд - Дешевые переезды в Челябинске</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        .phone {
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .phone a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4a90e2 0%, #67a8e8 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="0" y="0" width="20" height="100" fill="rgba(255,255,255,0.1)"/><rect x="25" y="0" width="20" height="100" fill="rgba(255,255,255,0.05)"/><rect x="50" y="0" width="20" height="100" fill="rgba(255,255,255,0.1)"/><rect x="75" y="0" width="20" height="100" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #ff6b35;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            position: relative;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #e85d24;
+        }
+
+        .trust-points {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-point {
+            background: rgba(255,255,255,0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #333;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Benefits Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4a90e2;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Calculator Section */
+        .calculator {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .calc-input {
+            margin-bottom: 20px;
+        }
+
+        .calc-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .calc-input select,
+        .calc-input input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .calc-input input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .calc-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .result-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin: 10px 0;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #4a90e2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Request Form */
+        .request-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-phone {
+            color: #4a90e2;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        .footer-hours {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .calculator-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">ЧелябинскПереезд</div>
+            <div class="phone">
+                <a href="tel:+73511234567">+7 (351) 123-45-67</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Дешевые переезды в Челябинске</h1>
+            <p>Быстро, аккуратно, недорого. Оставьте заявку за 1 минуту. Работаем ежедневно без выходных</p>
+            <a href="#request-form" class="cta-button">Заказать переезд</a>
+            
+            <div class="trust-points">
+                <div class="trust-point">Низкие цены</div>
+                <div class="trust-point">Быстрый выезд</div>
+                <div class="trust-point">Бережная погрузка</div>
+                <div class="trust-point">Работаем без выходных</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Низкие цены</h3>
+                    <p>Даем гарантию лучшей цены в Челябинске. Никаких скрытых платежей.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Быстрый выезд</h3>
+                    <p>Приедем в течение 30 минут после заявки. Работаем оперативно.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛋️</div>
+                    <h3>Бережная погрузка</h3>
+                    <p>Вещи останутся целыми. Используем упаковочные материалы.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📅</div>
+                    <h3>Работаем ежедневно</h3>
+                    <p>Принимаем заявки 24/7. Включая праздники и выходные.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏋️</div>
+                    <h3>Помощь на этаже</h3>
+                    <p>Наши грузчики помогут поднять вещи на любой этаж.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Заявка за 1 минуту</h3>
+                    <p>Заполните простую форму или позвоните нам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Рассчитайте стоимость переезда</h2>
+            <div class="calculator">
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label for="rooms">Количество комнат</label>
+                        <select id="rooms" onchange="calculateCost()">
+                            <option value="1">1-комнатная квартира</option>
+                            <option value="2">2-комнатная квартира</option>
+                            <option value="3">3-комнатная квартира</option>
+                            <option value="4">4-комнатная квартира</option>
+                            <option value="5">5-комнатная квартира</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label for="movers">Количество грузчиков</label>
+                        <select id="movers" onchange="calculateCost()">
+                            <option value="1">1 грузчик</option>
+                            <option value="2">2 грузчика</option>
+                            <option value="3">3 грузчика</option>
+                            <option value="4">4 грузчика</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label for="floor">Этаж</label>
+                        <select id="floor" onchange="calculateCost()">
+                            <option value="1">1 этаж</option>
+                            <option value="2">2 этаж</option>
+                            <option value="3">3 этаж</option>
+                            <option value="4">4 этаж</option>
+                            <option value="5">5 этаж</option>
+                            <option value="6">6 этаж</option>
+                            <option value="7">7 этаж</option>
+                            <option value="8">8 этаж</option>
+                            <option value="9">9 этаж</option>
+                            <option value="10">10 этаж</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>
+                            <input type="checkbox" id="elevator" onchange="calculateCost()"> Наличие лифта
+                        </label>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label for="distance">Расстояние</label>
+                        <select id="distance" onchange="calculateCost()">
+                            <option value="1">В пределах города</option>
+                            <option value="2">За городом (до 20 км)</option>
+                            <option value="3">За городом (20-50 км)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>
+                            <input type="checkbox" id="bulkyItems" onchange="calculateCost()"> Громоздкие вещи (сейф, пианино и т.д.)
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="calc-result">
+                    <p>Примерная стоимость переезда:</p>
+                    <div class="result-price" id="estimatedCost">0 руб.</div>
+                    <p style="color: #666; font-size: 0.9rem;">Цена может измениться после уточнения деталей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Как мы работаем</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Оставьте заявку</h3>
+                    <p>Заполните форму или позвоните нам. Укажите адрес и время.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Менеджер перезванивает</h3>
+                    <p>Уточняем детали, рассчитываем точную стоимость.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Команда приезжает</h3>
+                    <p>Грузчики аккуратно упаковывают и загружают вещи.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Переезд завершен</h3>
+                    <p>Разгружаем, расставляем мебель, все целое.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://picsum.photos/seed/user1/50/50" alt="Анна Петрова" class="review-avatar">
+                        <div>
+                            <div class="review-author">Анна Петрова</div>
+                            <div class="review-date">10.05.2024, Челябинск</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Переезжали из центра в Советский район. Все прошло отлично! Грузчики приехали вовремя, вещи нигде не поцарапались. Цена устроила, дешевле чем у других.
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://picsum.photos/seed/user2/50/50" alt="Иван Смирнов" class="review-avatar">
+                        <div>
+                            <div class="review-author">Иван Смирнов</div>
+                            <div class="review-date">28.04.2024, Челябинск</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Заказывали переезд офиса. Очень быстро сработали, все собрали и разобрали. Цена соответствует качеству. Буду рекомендовать друзьям.
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://picsum.photos/seed/user3/50/50" alt="Марина Волкова" class="review-avatar">
+                        <div>
+                            <div class="review-author">Марина Волкова</div>
+                            <div class="review-date">15.04.2024, Челябинск</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Перевозили пианино. Справились отлично, ни одной царапины. Цена была очень приятной. Спасибо за оперативность!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Form -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Закажите переезд онлайн</h2>
+            <div class="request-form" id="request-form">
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required placeholder="Введите имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX" pattern="\\+7\\s\\([0-9]{3}\\)\\s[0-9]{3}-[0-9]{2}-[0-9]{2}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Дата переезда</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comment">Комментарий (опционально)</label>
+                        <textarea id="comment" name="comment" placeholder="Укажите адрес, особенности переезда и т.д."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">Отправить заявку</button>
+                    
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="hero" style="padding: 40px 0; background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Готовы к переезду?</h2>
+            <p style="margin-bottom: 30px;">Оставьте заявку сейчас и получите скидку 10% на первый заказ!</p>
+            <a href="#request-form" class="cta-button">Заказать переезд</a>
+            <p style="margin-top: 20px; font-size: 1.1rem;">Или позвоните: <a href="tel:+73511234567" style="color: white; text-decoration: underline;">+7 (351) 123-45-67</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>ЧелябинскПереезд</h3>
+            <p class="footer-phone">+7 (351) 123-45-67</p>
+            <p class="footer-hours">Работаем ежедневно: с 8:00 до 22:00</p>
+            <p>&copy; 2024 ЧелябинскПереезд. Все права защищены.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Город Челябинск</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cost Calculator
+        function calculateCost() {
+            // Get input values
+            const rooms = parseInt(document.getElementById('rooms').value);
+            const movers = parseInt(document.getElementById('movers').value);
+            const floor = parseInt(document.getElementById('floor').value);
+            const hasElevator = document.getElementById('elevator').checked;
+            const distance = parseInt(document.getElementById('distance').value);
+            const hasBulkyItems = document.getElementById('bulkyItems').checked;
+            
+            // Base prices
+            const basePricePerRoom = 1500; // базовая цена за комнату
+            const moverPricePerHour = 500; // цена за грузчика в час
+            const minCharge = 3000; // минимальная сумма за переезд
+            
+            // Calculate base cost
+            let cost = rooms * basePricePerRoom;
+            
+            // Add mover cost (minimum 2 hours)
+            const hours = distance === 1 ? 2 : (distance === 2 ? 3 : 4);
+            cost += movers * moverPricePerHour * hours;
+            
+            // Floor adjustment
+            if (floor > 3 && !hasElevator) {
+                cost += (floor - 3) * 200;
+            }
+            
+            // Distance adjustment
+            if (distance === 2) {
+                cost += 1000;
+            } else if (distance === 3) {
+                cost += 2500;
+            }
+            
+            // Bulky items surcharge
+            if (hasBulkyItems) {
+                cost += 1500;
+            }
+            
+            // Ensure minimum charge
+            if (cost < minCharge) {
+                cost = minCharge;
+            }
+            
+            // Format and display
+            document.getElementById('estimatedCost').textContent = cost + ' руб.';
+        }
+        
+        // Initialize calculator
+        document.addEventListener('DOMContentLoaded', calculateCost);
+        
+        // Form validation and submission
+        const leadForm = document.getElementById('leadForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        leadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            
+            // Basic validation
+            if (name === '' || phone === '' || date === '') {
+                showFormMessage('Пожалуйста, заполните все обязательные поля', 'error');
+                return;
+            }
+            
+            // Phone validation
+            const phonePattern = /^\+7\s\([0-9]{3}\)\s[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+            if (!phonePattern.test(phone)) {
+                showFormMessage('Пожалуйста, введите телефон в формате +7 (XXX) XXX-XX-XX', 'error');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitButton = leadForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Отправка...';
+            submitButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(function() {
+                showFormMessage('Спасибо! Наш менеджер свяжется с вами в ближайшее время.', 'success');
+                
+                // Reset form
+                leadForm.reset();
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+                // Reset calculator
+                calculateCost();
+            }, 1500);
+        });
+        
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = 'form-message ' + type;
+            
+            // Hide message after 5 seconds
+            setTimeout(function() {
+                formMessage.textContent = '';
+                formMessage.className = 'form-message';
+            }, 5000);
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
